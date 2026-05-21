@@ -10,6 +10,9 @@ import html2canvas from "html2canvas";
 import jsPDF from "jspdf";
 import { Brain, Download, FileText, Globe, Mail, MessageCircle, Pencil, Plus, Save, Sparkles, Target, Trash2, TrendingUp } from "lucide-react";
 
+const apiUrl = import.meta.env.VITE_API_URL || "http://localhost:5001/api";
+const apiBaseUrl = apiUrl.endsWith("/api") ? apiUrl : `${apiUrl}/api`;
+
 const Protected = ({ children }) => (localStorage.getItem("token") ? children : <Navigate to="/login" replace />);
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -606,7 +609,7 @@ function Builder() {
       if (validationError) return toast.error(validationError);
       
       const token = localStorage.getItem("token");
-      const response = await fetch(`${import.meta.env.VITE_API_URL || "http://localhost:5001/api"}/pdf/download`, {
+      const response = await fetch(`${apiBaseUrl}/pdf/download`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
