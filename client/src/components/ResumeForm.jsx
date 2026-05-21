@@ -13,15 +13,15 @@ import {
 } from "lucide-react";
 
 const inputClass =
-  "w-full px-3.5 py-2.5 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white text-gray-900 placeholder:text-gray-400";
-const labelClass = "block text-sm font-medium text-gray-700 mb-1.5";
+  "w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-gradient-to-r from-white to-gray-50 text-gray-900 placeholder:text-gray-400 transition-all duration-200 shadow-sm";
+const labelClass = "block text-sm font-semibold text-gray-700 mb-3";
 
 const TabButton = ({ active, icon: IconComponent, label, onClick }) => (
   <button
     type="button"
     onClick={onClick}
-    className={`inline-flex items-center gap-2 whitespace-nowrap rounded-xl px-3.5 py-2.5 text-sm font-medium transition ${
-      active ? "bg-blue-600 text-white shadow-sm" : "text-gray-600 hover:bg-gray-100"
+    className={`inline-flex items-center gap-3 whitespace-nowrap rounded-full px-5 py-3 text-sm font-semibold transition-all duration-300 transform hover:scale-[1.03] ${
+      active ? "bg-gradient-to-r from-indigo-600 via-purple-500 to-cyan-600 text-white shadow-xl" : "text-gray-600 hover:bg-gradient-to-r hover:from-gray-100 hover:to-gray-200"
     }`}
   >
     <IconComponent className="h-4 w-4" />
@@ -30,9 +30,9 @@ const TabButton = ({ active, icon: IconComponent, label, onClick }) => (
 );
 
 const SectionHeader = ({ title, subtitle }) => (
-  <div className="mb-4">
-    <div className="text-lg font-semibold tracking-tight text-gray-900">{title}</div>
-    {subtitle ? <div className="text-sm text-gray-600 mt-1.5">{subtitle}</div> : null}
+  <div className="mb-6">
+    <div className="text-xl font-bold tracking-tight text-gray-900 border-b border-indigo-200 pb-2">{title}</div>
+    {subtitle ? <div className="text-sm text-gray-600 mt-3">{subtitle}</div> : null}
   </div>
 );
 

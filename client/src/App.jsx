@@ -8,7 +8,7 @@ import { ResumeForm } from "./components/ResumeForm";
 import { ResumePreview } from "./components/ResumePreview";
 import html2canvas from "html2canvas";
 import jsPDF from "jspdf";
-import { Brain, Download, FileText, Globe, Mail, MessageCircle, Pencil, Plus, Sparkles, Target, Trash2, TrendingUp } from "lucide-react";
+import { Brain, Download, FileText, Globe, Mail, MessageCircle, Pencil, Plus, Save, Sparkles, Target, Trash2, TrendingUp } from "lucide-react";
 
 const Protected = ({ children }) => (localStorage.getItem("token") ? children : <Navigate to="/login" replace />);
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -88,31 +88,113 @@ function AuthPage({ type }) {
     }
   };
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 py-10">
-      <div className="w-full max-w-5xl rounded-3xl border border-gray-200 bg-white/90 backdrop-blur-xl shadow-[0_30px_90px_-40px_rgba(30,64,175,0.35)] overflow-hidden grid lg:grid-cols-2">
-        <div className="hidden lg:flex flex-col justify-between p-10 bg-gradient-to-br from-blue-600 to-indigo-600 text-white">
-          <div>
-            <div className="text-xs uppercase tracking-[0.2em] text-blue-100">AI Resume Builder</div>
-            <h1 className="mt-4 text-4xl leading-tight font-serif">Build ATS-ready resumes that stand out.</h1>
-            <p className="mt-4 text-blue-50 text-sm leading-6">A clean, professional workspace for creating, refining, and exporting resumes with AI-powered guidance.</p>
+    <div className="min-h-screen flex items-center justify-center px-4 py-10 bg-gradient-to-br from-gray-50 to-gray-100">
+      <div className="w-full max-w-md">
+        <div className="bg-white rounded-2xl shadow-xl p-8 border border-gray-100">
+          {/* Header */}
+          <div className="text-center mb-8">
+            <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-indigo-600 to-indigo-700 rounded-2xl mb-4 shadow-lg">
+              <span className="text-white text-2xl font-bold">R</span>
+            </div>
+            <h1 className="text-2xl font-semibold text-gray-900 mb-2">
+              {type === "login" ? "Welcome back" : "Create your account"}
+            </h1>
+            <p className="text-gray-600 text-sm">
+              {type === "login" 
+                ? "Sign in to continue building your professional resume" 
+                : "Start creating ATS-ready resumes in minutes"
+              }
+            </p>
           </div>
-          <p className="text-sm text-blue-100">Trusted by job seekers to create clear, recruiter-friendly resumes.</p>
+
+          {/* Form */}
+          <form onSubmit={submit} className="space-y-5">
+            {type === "signup" && (
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                <input 
+                  type="text" 
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all duration-200"
+                  placeholder="John Doe"
+                  value={form.name} 
+                  onChange={(e) => setForm({ ...form, name: e.target.value })} 
+                />
+              </div>
+            )}
+            
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+              <input 
+                type="email" 
+                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all duration-200"
+                placeholder="john@example.com"
+                value={form.email} 
+                onChange={(e) => setForm({ ...form, email: e.target.value })} 
+              />
+            </div>
+            
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Password</label>
+              <input 
+                type="password" 
+                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all duration-200"
+                placeholder="••••••••••"
+                value={form.password} 
+                onChange={(e) => setForm({ ...form, password: e.target.value })} 
+              />
+            </div>
+            
+            {type === "signup" && (
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">Confirm Password</label>
+                <input 
+                  type="password" 
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all duration-200"
+                  placeholder="••••••••••"
+                  value={form.confirmPassword} 
+                  onChange={(e) => setForm({ ...form, confirmPassword: e.target.value })} 
+                />
+              </div>
+            )}
+            
+            <button 
+              type="submit" 
+              disabled={loading} 
+              className="w-full bg-gradient-to-r from-indigo-600 to-indigo-700 text-white font-medium py-3 px-4 rounded-lg hover:from-indigo-700 hover:to-indigo-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 transform hover:scale-[1.02]"
+            >
+              {loading ? (
+                <span className="flex items-center justify-center">
+                  <svg className="animate-spin h-4 w-4 mr-2" viewBox="0 0 24 24">
+                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none"/>
+                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"/>
+                  </svg>
+                  Please wait...
+                </span>
+              ) : (
+                type === "login" ? "Sign in" : "Create account"
+              )}
+            </button>
+          </form>
+
+          {/* Footer */}
+          <div className="text-center mt-6 pt-6 border-t border-neutral-200">
+            <p className="text-sm text-gray-600">
+              {type === "login" ? (
+                <>Don't have an account?{" "}
+                  <Link to="/signup" className="font-medium text-indigo-600 hover:text-indigo-700 transition-colors">
+                    Sign up
+                  </Link>
+                </>
+              ) : (
+                <>Already have an account?{" "}
+                  <Link to="/login" className="font-medium text-indigo-600 hover:text-indigo-700 transition-colors">
+                    Sign in
+                  </Link>
+                </>
+              )}
+            </p>
+          </div>
         </div>
-        <form onSubmit={submit} className="w-full p-7 sm:p-10 space-y-5">
-          <div>
-            <p className="text-xs font-semibold tracking-[0.18em] text-gray-500 uppercase">Welcome</p>
-            <h2 className="mt-2 text-3xl font-semibold tracking-tight text-gray-900">{type === "login" ? "Sign in to your account" : "Create your account"}</h2>
-            <p className="mt-2 text-sm text-gray-600">{type === "login" ? "Continue building your professional resume." : "Start building polished resumes in minutes."}</p>
-          </div>
-          {type === "signup" && <input className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="Full Name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />}
-          <input className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="Email Address" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
-          <input type="password" className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="Password" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} />
-          {type === "signup" && <input type="password" className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="Confirm Password" value={form.confirmPassword} onChange={(e) => setForm({ ...form, confirmPassword: e.target.value })} />}
-          <button disabled={loading} className="w-full rounded-xl bg-blue-600 text-white py-3 font-medium hover:bg-blue-700 disabled:opacity-70 disabled:cursor-not-allowed">
-            {loading ? "Please wait..." : type === "login" ? "Login" : "Create Account"}
-          </button>
-          <p className="text-sm text-gray-600">{type === "login" ? <>Don&apos;t have an account? <Link to="/signup" className="font-medium text-blue-600 hover:text-blue-700">Sign up</Link></> : <>Already have an account? <Link to="/login" className="font-medium text-blue-600 hover:text-blue-700">Login</Link></>}</p>
-        </form>
       </div>
     </div>
   );
@@ -123,8 +205,25 @@ function Dashboard() {
   const toast = useToast();
   const nav = useNavigate();
   const [resumes, setResumes] = useState([]);
+  const [isCreatingResume, setIsCreatingResume] = useState(false);
+  
   useEffect(() => {
-    http.get("/resumes").then((r) => setResumes(r.data)).catch(() => toast.error("Failed loading resumes."));
+    const loadResumes = async () => {
+      try {
+        const response = await http.get("/resumes");
+        setResumes(prev => {
+          const newResumes = response.data || [];
+          const filteredResumes = newResumes.filter((newResume, index, self) => 
+            self.findIndex(r => r._id === newResume._id) === index
+          );
+          return filteredResumes;
+        });
+      } catch (error) {
+        toast.error("Failed loading resumes.");
+      }
+    };
+    
+    loadResumes();
   }, [toast]);
   const sortedResumes = [...resumes].sort((a, b) => new Date(b.updatedAt || 0) - new Date(a.updatedAt || 0));
   const latestResume = sortedResumes[0] || null;
@@ -162,6 +261,12 @@ function Dashboard() {
   ];
 
   const createResume = async () => {
+    if (isCreatingResume) {
+      return;
+    }
+    
+    setIsCreatingResume(true);
+    
     try {
       const payload = { ...defaultResume, personal: { ...defaultResume.personal, fullName: user?.name || "", email: user?.email || "" } };
       const { data } = await http.post("/resumes", payload);
@@ -169,6 +274,8 @@ function Dashboard() {
       nav(`/resume/${data._id}`);
     } catch (err) {
       toast.error(err.response?.data?.message || "Unable to create resume.");
+    } finally {
+      setIsCreatingResume(false);
     }
   };
 
@@ -202,183 +309,196 @@ function Dashboard() {
   };
 
   return (
-    <div className="min-h-screen w-full px-6 py-8 md:px-10 lg:px-16">
-      <div className="w-full space-y-7">
-        <div className="rounded-3xl border border-gray-200 bg-white px-6 py-5 shadow-md backdrop-blur">
-          <div className="flex flex-wrap justify-between gap-4 items-center">
-            <div>
-              <div className="text-xs uppercase tracking-[0.18em] text-gray-500">Dashboard</div>
-              <h1 className="mt-1 text-2xl sm:text-3xl font-semibold tracking-tight text-gray-900">Welcome back, {user?.name || "User"}</h1>
-              <p className="mt-1 text-sm text-gray-600">Create polished ATS-friendly resumes with an elegant editing experience.</p>
+    <div className="min-h-screen bg-gray-50">
+      <div className="w-full px-6 py-8 md:px-10 lg:px-16">
+        <div className="max-w-7xl mx-auto space-y-8">
+          {/* Header */}
+          <div className="bg-white rounded-2xl shadow-lg p-6 border border-gray-100">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+              <div>
+                <div className="text-sm font-medium text-gray-600 mb-1">Dashboard</div>
+                <h1 className="text-2xl sm:text-3xl font-semibold text-gray-900">
+                  Welcome back, <span className="text-indigo-600">{user?.name || "User"}</span>
+                </h1>
+                <p className="text-gray-600 text-sm mt-1">Create polished ATS-friendly resumes with AI-powered guidance</p>
+              </div>
+              <button 
+                onClick={() => { logout(); nav("/login"); }} 
+                className="px-4 py-2 text-red-600 hover:text-red-700 hover:bg-red-50 rounded-lg transition-all duration-200"
+              >
+                Logout
+              </button>
             </div>
-            <button onClick={() => { logout(); nav("/login"); }} className="rounded-xl border border-gray-200 bg-gray-100 px-4 py-2.5 text-sm font-medium text-gray-800 hover:bg-gray-200">
-              Logout
-            </button>
           </div>
-        </div>
 
-        <div className="rounded-3xl border border-blue-200 bg-gradient-to-r from-blue-500 to-indigo-500 p-7 sm:p-8 text-white shadow-md">
-          <p className="text-xs uppercase tracking-[0.18em] text-blue-100">Create Resume</p>
-          <h2 className="mt-2 text-2xl sm:text-3xl font-serif">Build your next opportunity-ready resume</h2>
-          <p className="mt-2 text-sm text-blue-50 max-w-2xl">Start from a structured template, refine with AI suggestions, and export a clean ATS-compatible PDF in minutes.</p>
-          <button onClick={createResume} className="mt-5 rounded-xl bg-white text-blue-700 px-5 py-3 text-sm font-semibold hover:bg-blue-50">
-            Create New Resume
-          </button>
-        </div>
-
-        <section className="space-y-4 animate-fade-in-up">
-          <div className="flex items-center gap-2">
-            <TrendingUp className="h-5 w-5 text-blue-600" />
-            <h2 className="text-xl font-semibold tracking-tight text-gray-900">Resume Insights</h2>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            <div className="rounded-xl border border-gray-200 bg-white p-5 shadow-md transition duration-300 hover:scale-[1.02] hover:shadow-lg">
-              <p className="text-xs uppercase tracking-[0.16em] text-gray-500">ATS Score</p>
-              <p className="mt-3 text-3xl font-semibold text-gray-900">{completeness}</p>
-              <p className="text-sm text-gray-600 mt-1">Estimated from current resume quality.</p>
-            </div>
-            <div className="rounded-xl border border-gray-200 bg-white p-5 shadow-md transition duration-300 hover:scale-[1.02] hover:shadow-lg">
-              <p className="text-xs uppercase tracking-[0.16em] text-gray-500">Resume Completeness</p>
-              <p className="mt-3 text-3xl font-semibold text-gray-900">{completeness}%</p>
-              <div className="mt-2 h-2 rounded-full bg-gray-200 overflow-hidden">
-                <div className="h-full bg-gradient-to-r from-blue-500 to-indigo-500" style={{ width: `${completeness}%` }} />
+          {/* Hero Section */}
+          <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-indigo-600 to-cyan-600 p-8 md:p-12 text-white shadow-xl">
+            <div className="relative z-10">
+              <div className="max-w-3xl">
+                <div className="text-sm font-medium text-indigo-100 mb-2">Create Resume</div>
+                <h2 className="text-3xl md:text-4xl font-bold mb-4">
+                  Build your next opportunity-ready resume
+                </h2>
+                <p className="text-indigo-100 text-base mb-8 max-w-2xl leading-relaxed">
+                  Start from a structured template, refine with AI suggestions, and export a clean ATS-compatible PDF in minutes.
+                </p>
+                <button 
+                  onClick={createResume} 
+                  disabled={isCreatingResume}
+                  className="bg-white text-indigo-700 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center px-6 py-3 rounded-lg font-medium transition-all duration-200 transform hover:scale-[1.02] shadow-lg"
+                >
+                  <Plus className="h-5 w-5 mr-2" />
+                  {isCreatingResume ? "Creating..." : "Create Resume"}
+                </button>
               </div>
             </div>
-            <div className="rounded-xl border border-gray-200 bg-white p-5 shadow-md transition duration-300 hover:scale-[1.02] hover:shadow-lg">
-              <p className="text-xs uppercase tracking-[0.16em] text-gray-500">Last Updated</p>
-              <p className="mt-3 text-lg font-semibold text-gray-900">{latestResume ? new Date(latestResume.updatedAt).toLocaleDateString() : "--"}</p>
-              <p className="text-sm text-gray-600 mt-1">Most recent resume activity.</p>
-            </div>
+            {/* Background decoration */}
+            <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-3xl -translate-y-32 translate-x-32"></div>
+            <div className="absolute bottom-0 left-0 w-48 h-48 bg-white/5 rounded-full blur-2xl translate-y-24 -translate-x-24"></div>
           </div>
-        </section>
 
-        <div className="grid lg:grid-cols-3 gap-6 animate-fade-in-up delay-100">
-          <div className="space-y-6 lg:col-span-2">
-            <section id="my-resumes-section" className="rounded-xl border border-gray-200 bg-white p-6 shadow-md">
-              <div className="flex items-center gap-2">
-                <FileText className="h-5 w-5 text-blue-600" />
-                <h2 className="text-lg font-semibold text-gray-900">My Resumes</h2>
+          <section className="space-y-4 animate-fade-in-up">
+            <div className="flex items-center gap-2">
+              <TrendingUp className="h-5 w-5 text-indigo-600" />
+              <h2 className="text-xl font-semibold tracking-tight text-gray-900">Resume Insights</h2>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="rounded-xl border border-gray-200 bg-white p-5 shadow-lg transition-all duration-300 hover:scale-[1.02] hover:shadow-xl">
+                <p className="text-xs uppercase tracking-[0.16em] text-gray-500">ATS Score</p>
+                <p className="mt-3 text-3xl font-semibold text-gray-900">{completeness}</p>
+                <p className="text-sm text-gray-600 mt-1">Estimated from current resume quality.</p>
               </div>
-              <p className="mt-1 text-sm text-gray-600">Manage and continue editing your resumes.</p>
-              <div className="mt-4 auto-scroll overflow-x-auto scroll-smooth pb-2">
-                <div className={`flex gap-4 ${sortedResumes.length > 2 ? "auto-scroll-track min-w-max pr-2" : ""}`}>
-                  {(sortedResumes.length ? [...sortedResumes, ...sortedResumes] : []).map((r, idx) => (
-                    <div key={`${r._id}-${idx}`} className="w-[280px] shrink-0 rounded-xl border border-gray-200 bg-gray-50 p-4 shadow-md transition duration-300 hover:scale-[1.02] hover:shadow-lg">
-                    <div className="font-medium text-gray-900">{r.title || "Untitled Resume"}</div>
-                    <div className="mt-1 text-xs text-gray-500">Last edited {new Date(r.updatedAt).toLocaleDateString()}</div>
-                    <div className="mt-3 flex flex-wrap gap-2">
-                      <button onClick={() => nav(`/resume/${r._id}`)} className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 text-white px-3 py-2 text-xs font-medium hover:bg-blue-700">
-                        <Pencil className="h-3.5 w-3.5" />
-                        Edit
-                      </button>
-                      <button onClick={() => downloadResume(r._id)} className="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-gray-100 px-3 py-2 text-xs font-medium text-gray-800 hover:bg-gray-200">
-                        <Download className="h-3.5 w-3.5" />
-                        Download
-                      </button>
-                      <button onClick={() => deleteResume(r._id)} className="inline-flex items-center gap-1.5 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs font-medium text-red-700 hover:bg-red-100">
-                        <Trash2 className="h-3.5 w-3.5" />
-                        Delete
-                      </button>
-                    </div>
-                  </div>
-                  ))}
-                  {!sortedResumes.length ? <div className="rounded-xl border border-dashed border-gray-300 bg-gray-50 p-4 text-sm text-gray-600">No resumes yet. Create one to get started.</div> : null}
+              <div className="rounded-xl border border-gray-200 bg-white p-5 shadow-lg transition-all duration-300 hover:scale-[1.02] hover:shadow-xl">
+                <p className="text-xs uppercase tracking-[0.16em] text-gray-500">Resume Completeness</p>
+                <p className="mt-3 text-3xl font-semibold text-gray-900">{completeness}%</p>
+                <div className="mt-2 h-2 rounded-full bg-gray-200 overflow-hidden">
+                  <div className="h-full bg-gradient-to-r from-indigo-500 to-cyan-500 transition-all duration-300" style={{ width: `${completeness}%` }} />
                 </div>
               </div>
-            </section>
-
-            <section className="rounded-xl border border-gray-200 bg-white p-6 shadow-md">
-              <div className="flex items-center gap-2">
-                <Sparkles className="h-5 w-5 text-blue-600" />
-                <h2 className="text-lg font-semibold text-gray-900">AI Suggestions</h2>
+              <div className="rounded-xl border border-gray-200 bg-white p-5 shadow-lg transition-all duration-300 hover:scale-[1.02] hover:shadow-xl">
+                <p className="text-xs uppercase tracking-[0.16em] text-gray-500">Last Updated</p>
+                <p className="mt-3 text-lg font-semibold text-gray-900">{latestResume ? new Date(latestResume.updatedAt).toLocaleDateString() : "--"}</p>
+                <p className="text-sm text-gray-600 mt-1">Most recent resume activity.</p>
               </div>
-              <div className="mt-4 auto-scroll overflow-x-auto scroll-smooth pb-2">
-                <div className="flex gap-4 auto-scroll-track min-w-max pr-2">
-                  {[...suggestionsForScroll, ...suggestionsForScroll].map((tip, idx) => (
-                  <div key={idx} className="w-[320px] shrink-0 rounded-xl border border-gray-200 bg-gray-50 p-4 text-sm text-gray-700 shadow-md transition duration-300 hover:scale-[1.02] hover:shadow-lg">
-                    {tip}
+            </div>
+          </section>
+
+          <div className="grid lg:grid-cols-3 gap-6 animate-fade-in-up delay-100">
+            <div className="space-y-6 lg:col-span-2">
+              <section id="my-resumes-section" className="rounded-xl border border-gray-200 bg-white p-6 shadow-lg">
+                <div className="flex items-center gap-2">
+                  <FileText className="h-5 w-5 text-indigo-600" />
+                  <h2 className="text-lg font-semibold text-gray-900">My Resumes</h2>
+                </div>
+                <p className="mt-1 text-sm text-gray-600">Manage and continue editing your resumes.</p>
+                <div className="mt-4 auto-scroll overflow-x-auto scroll-smooth pb-2">
+                  <div className={`flex gap-4 ${sortedResumes.length > 2 ? "auto-scroll-track min-w-max pr-2" : ""}`}>
+                    {sortedResumes.map((r, idx) => (
+                      <div key={`${r._id}-${idx}`} className="w-[280px] shrink-0 rounded-xl border border-gray-200 bg-gradient-to-br from-gray-50 to-white p-4 shadow-lg transition-all duration-300 hover:scale-[1.02] hover:shadow-xl">
+                        <div className="font-medium text-gray-900">{r.title || "Untitled Resume"}</div>
+                        <div className="mt-1 text-xs text-gray-500">Last edited {new Date(r.updatedAt).toLocaleDateString()}</div>
+                        <div className="mt-3 flex flex-wrap gap-2">
+                          <button onClick={() => nav(`/resume/${r._id}`)} className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-indigo-600 to-indigo-700 text-white px-3 py-2 text-xs font-medium hover:from-indigo-700 hover:to-indigo-800 transition-all duration-200">
+                            <Pencil className="h-3.5 w-3.5" />
+                            Edit
+                          </button>
+                          <button onClick={() => downloadResume(r._id)} className="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-gray-100 px-3 py-2 text-xs font-medium text-gray-800 hover:bg-gray-200 transition-all duration-200">
+                            <Download className="h-3.5 w-3.5" />
+                            Download
+                          </button>
+                          <button onClick={() => deleteResume(r._id)} className="inline-flex items-center gap-1.5 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs font-medium text-red-700 hover:bg-red-100 transition-all duration-200">
+                            <Trash2 className="h-3.5 w-3.5" />
+                            Delete
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                    {!sortedResumes.length ? <div className="rounded-xl border border-dashed border-gray-300 bg-gray-50 p-4 text-sm text-gray-600">No resumes yet. Create one to get started.</div> : null}
+                  </div>
+                </div>
+              </section>
+
+              <section className="rounded-xl border border-gray-200 bg-white p-6 shadow-lg">
+                <div className="flex items-center gap-2">
+                  <Sparkles className="h-5 w-5 text-cyan-600" />
+                  <h2 className="text-lg font-semibold text-gray-900">AI Suggestions</h2>
+                </div>
+                <div className="mt-4 auto-scroll overflow-x-auto scroll-smooth pb-2">
+                  <div className="flex gap-4 auto-scroll-track min-w-max pr-2">
+                    {suggestionsForScroll.map((tip, idx) => (
+                      <div key={idx} className="w-[320px] shrink-0 rounded-xl border border-gray-200 bg-gradient-to-br from-cyan-50 to-white p-4 text-sm text-gray-700 shadow-lg transition-all duration-300 hover:scale-[1.02] hover:shadow-xl">
+                        {tip}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <div className="space-y-6">
+              <section className="rounded-xl border border-gray-200 bg-white p-6 shadow-lg">
+                <div className="flex items-center gap-2">
+                  <Target className="h-5 w-5 text-indigo-600" />
+                  <h2 className="text-lg font-semibold text-gray-900">Quick Actions</h2>
+                </div>
+                <div className="mt-4 grid gap-2.5">
+                  <button onClick={createResume} disabled={isCreatingResume} className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-indigo-700 text-white px-4 py-2.5 text-sm font-medium hover:from-indigo-700 hover:to-indigo-800 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 transform hover:scale-[1.02]">
+                    <Plus className="h-4 w-4" />
+                    {isCreatingResume ? "Creating..." : "Create Resume"}
+                  </button>
+                  <button onClick={() => firstResumeId ? nav(`/resume/${firstResumeId}`) : toast.info("Create a resume first to analyze.")} className="inline-flex items-center justify-center gap-2 rounded-xl border border-gray-200 bg-gray-100 px-4 py-2.5 text-sm font-medium text-gray-800 hover:bg-gray-200 transition-all duration-200">
+                    <Brain className="h-4 w-4" />
+                    Analyze Resume
+                  </button>
+                  <button onClick={() => firstResumeId ? downloadResume(firstResumeId) : toast.info("Create a resume first to download.")} className="inline-flex items-center justify-center gap-2 rounded-xl border border-gray-200 bg-gray-100 px-4 py-2.5 text-sm font-medium text-gray-800 hover:bg-gray-200 transition-all duration-200">
+                    <Download className="h-4 w-4" />
+                    Download Resume
+                  </button>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <section className="rounded-xl border border-gray-200 bg-gradient-to-br from-gray-50 to-white p-6 shadow-lg animate-fade-in-up delay-200">
+            <h2 className="text-2xl font-semibold tracking-tight text-gray-900">What Our Users Say</h2>
+            <p className="mt-1 text-sm text-gray-600">Real feedback from learners and professionals using the platform.</p>
+            <div className="mt-5 auto-scroll overflow-x-auto scroll-smooth pb-2">
+              <div className="flex gap-4 auto-scroll-track min-w-max pr-2">
+                {testimonials.map((item, idx) => (
+                  <div key={`${item.name}-${idx}`} className="w-[320px] shrink-0 rounded-xl border border-gray-200 bg-white p-5 shadow-lg transition-all duration-300 hover:scale-[1.02] hover:shadow-xl">
+                    <div className="flex items-center gap-3">
+                      <div className="h-10 w-10 rounded-full bg-gradient-to-r from-indigo-500 to-cyan-500 text-white text-sm font-semibold flex items-center justify-center">{item.avatar}</div>
+                      <div>
+                        <div className="font-semibold text-gray-900">{item.name}</div>
+                        <div className="text-xs text-gray-500">{item.role}</div>
+                      </div>
+                    </div>
+                    <p className="mt-3 text-sm text-gray-600 leading-6">"{item.text}"</p>
                   </div>
                 ))}
-                </div>
               </div>
-            </section>
-          </div>
-
-          <div className="space-y-6">
-            <section className="rounded-xl border border-gray-200 bg-white p-6 shadow-md">
-              <div className="flex items-center gap-2">
-                <Target className="h-5 w-5 text-blue-600" />
-                <h2 className="text-lg font-semibold text-gray-900">Quick Actions</h2>
-              </div>
-              <div className="mt-4 grid gap-2.5">
-                <button onClick={createResume} className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 text-white px-4 py-2.5 text-sm font-medium hover:bg-blue-700">
-                  <Plus className="h-4 w-4" />
-                  Create Resume
-                </button>
-                <button onClick={() => firstResumeId ? nav(`/resume/${firstResumeId}`) : toast.info("Create a resume first to analyze.")} className="inline-flex items-center justify-center gap-2 rounded-xl border border-gray-200 bg-gray-100 px-4 py-2.5 text-sm font-medium text-gray-800 hover:bg-gray-200">
-                  <Brain className="h-4 w-4" />
-                  Analyze Resume
-                </button>
-                <button onClick={() => firstResumeId ? downloadResume(firstResumeId) : toast.info("Create a resume first to download.")} className="inline-flex items-center justify-center gap-2 rounded-xl border border-gray-200 bg-gray-100 px-4 py-2.5 text-sm font-medium text-gray-800 hover:bg-gray-200">
-                  <Download className="h-4 w-4" />
-                  Download Resume
-                </button>
-              </div>
-            </section>
-
-            <section className="rounded-xl border border-gray-200 bg-white p-6 shadow-md">
-              <h2 className="text-lg font-semibold text-gray-900">Resume Tips</h2>
-              <ul className="mt-4 space-y-2.5 text-sm text-gray-600">
-                <li className="rounded-lg bg-gray-100 px-3 py-2">Keep your resume under one page when possible.</li>
-                <li className="rounded-lg bg-gray-100 px-3 py-2">Use strong action verbs at the start of bullet points.</li>
-                <li className="rounded-lg bg-gray-100 px-3 py-2">Customize your resume for each job description.</li>
-                <li className="rounded-lg bg-gray-100 px-3 py-2">Prioritize measurable impact in each experience entry.</li>
-                <li className="rounded-lg bg-gray-100 px-3 py-2">Use clear headings and clean formatting for ATS parsing.</li>
-              </ul>
-            </section>
-
-          </div>
-        </div>
-
-        <section className="rounded-xl border border-gray-200 bg-gray-50 p-6 shadow-md animate-fade-in-up delay-200">
-          <h2 className="text-2xl font-semibold tracking-tight text-gray-900">What Our Users Say</h2>
-          <p className="mt-1 text-sm text-gray-600">Real feedback from learners and professionals using the platform.</p>
-          <div className="mt-5 auto-scroll overflow-x-auto scroll-smooth pb-2">
-            <div className="flex gap-4 auto-scroll-track min-w-max pr-2">
-              {[...testimonials, ...testimonials].map((item, idx) => (
-                <div key={`${item.name}-${idx}`} className="w-[320px] shrink-0 rounded-xl border border-gray-200 bg-white p-5 shadow-md transition duration-300 hover:scale-[1.02] hover:shadow-lg">
-                  <div className="flex items-center gap-3">
-                    <div className="h-10 w-10 rounded-full bg-gradient-to-r from-blue-500 to-indigo-500 text-white text-sm font-semibold flex items-center justify-center">{item.avatar}</div>
-                    <div>
-                      <div className="font-semibold text-gray-900">{item.name}</div>
-                      <div className="text-xs text-gray-500">{item.role}</div>
-                    </div>
-                  </div>
-                  <p className="mt-3 text-sm text-gray-600 leading-6">"{item.text}"</p>
-                </div>
-              ))}
             </div>
-          </div>
-        </section>
+          </section>
 
-        <footer className="rounded-2xl bg-gray-900 px-6 py-8 text-gray-300 animate-fade-in-up delay-300">
+        <footer className="rounded-2xl bg-gradient-to-br from-indigo-600 to-cyan-600 px-6 py-8 text-white animate-fade-in-up delay-300 shadow-xl">
           <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
             <div>
               <div className="text-lg font-semibold text-white">AI Resume Builder</div>
-              <p className="mt-1 text-sm text-gray-400">Build job-ready resumes with confidence.</p>
+              <p className="mt-1 text-sm text-indigo-100">Build job-ready resumes with confidence.</p>
             </div>
             <div className="flex flex-wrap items-center gap-4 text-sm">
-              <button className="text-gray-300 hover:text-white">About</button>
-              <button className="text-gray-300 hover:text-white">Contact</button>
-              <button className="text-gray-300 hover:text-white">Privacy Policy</button>
+              <button className="text-indigo-100 hover:text-white transition-colors duration-200">About</button>
+              <button className="text-indigo-100 hover:text-white transition-colors duration-200">Contact</button>
+              <button className="text-indigo-100 hover:text-white transition-colors duration-200">Privacy Policy</button>
             </div>
             <div className="flex items-center gap-3">
-              <button className="rounded-lg border border-gray-700 p-2 hover:border-gray-500"><Globe className="h-4 w-4" /></button>
-              <button className="rounded-lg border border-gray-700 p-2 hover:border-gray-500"><Mail className="h-4 w-4" /></button>
-              <button className="rounded-lg border border-gray-700 p-2 hover:border-gray-500"><MessageCircle className="h-4 w-4" /></button>
+              <button className="rounded-lg border border-white/30 bg-white/10 p-2 hover:bg-white/20 hover:border-white/40 transition-all duration-200"><Globe className="h-4 w-4 text-white" /></button>
+              <button className="rounded-lg border border-white/30 bg-white/10 p-2 hover:bg-white/20 hover:border-white/40 transition-all duration-200"><Mail className="h-4 w-4 text-white" /></button>
+              <button className="rounded-lg border border-white/30 bg-white/10 p-2 hover:bg-white/20 hover:border-white/40 transition-all duration-200"><MessageCircle className="h-4 w-4 text-white" /></button>
             </div>
           </div>
         </footer>
+        </div>
       </div>
     </div>
   );
@@ -395,7 +515,19 @@ function Builder() {
   const [showComparisonModal, setShowComparisonModal] = useState(false);
   const [roleInput, setRoleInput] = useState("");
   const [previousSummary, setPreviousSummary] = useState("");
-  useEffect(() => { http.get(`/resumes/${id}`).then((r) => setResume(r.data)).catch(() => toast.error("Could not load resume.")); }, [id, toast]);
+
+  useEffect(() => {
+    const loadResume = async () => {
+      try {
+        const response = await http.get(`/resumes/${id}`);
+        setResume(response.data);
+      } catch (error) {
+        toast.error("Could not load resume.");
+      }
+    };
+    loadResume();
+  }, [id]);
+
   const save = async (next, silent = false) => {
     const validationError = validateResume(next);
     setResume(next);
@@ -472,54 +604,97 @@ function Builder() {
     try {
       const validationError = validateResume(resume);
       if (validationError) return toast.error(validationError);
-      const node = document.getElementById("resume-preview");
-      if (!node) return toast.error("Preview not found.");
-      const canvas = await html2canvas(node, { scale: 2, backgroundColor: "#ffffff" });
-      const img = canvas.toDataURL("image/png");
-      const pdf = new jsPDF("p", "mm", "a4");
-      const width = 210;
-      const height = (canvas.height * width) / canvas.width;
-      pdf.addImage(img, "PNG", 0, 0, width, height);
-      pdf.save("resume.pdf");
+      
+      const token = localStorage.getItem("token");
+      const response = await fetch(`${import.meta.env.VITE_API_URL || "http://localhost:5001/api"}/pdf/download`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${token}`
+        },
+        body: JSON.stringify({ resume })
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      const blob = await response.blob();
+      const url = window.URL.createObjectURL(blob);
+      
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "resume.pdf";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      
+      window.URL.revokeObjectURL(url);
       toast.success("PDF downloaded.");
-    } catch {
+    } catch (error) {
+      console.error("PDF download error:", error);
       toast.error("PDF download failed.");
     }
   };
   return (
-    <div className="min-h-screen px-4 py-6 sm:px-6">
-      <div className="mx-auto max-w-[1400px] space-y-5">
-        <div className="rounded-xl border border-gray-200 bg-white px-5 py-4 shadow-md backdrop-blur flex flex-wrap items-center justify-between gap-4">
+    <div className="min-h-screen px-4 py-6 sm:px-6 bg-gray-50 text-gray-900">
+      <div className="mx-auto max-w-[1400px] space-y-6">
+        <div className="rounded-2xl border border-gray-200 bg-white px-6 py-5 shadow-xl backdrop-blur flex flex-wrap items-center justify-between gap-6">
           <div>
-            <p className="text-xs uppercase tracking-[0.16em] text-gray-500">Resume Builder</p>
-            <h2 className="text-2xl font-semibold tracking-tight text-gray-900">{resume.title || "Untitled Resume"}</h2>
+            <p className="text-xs uppercase tracking-[0.16em] text-indigo-600 font-semibold">Resume Builder</p>
+            <h2 className="text-3xl font-bold tracking-tight text-gray-900">{resume.title || "Untitled Resume"}</h2>
           </div>
-          <div className="min-w-44">
-            <div className="text-xs text-gray-500 mb-1">ATS Score</div>
-            <div className="h-2.5 w-full bg-gray-200 rounded-full overflow-hidden">
-              <div className="h-full rounded-full bg-gradient-to-r from-blue-500 to-indigo-500 transition-all duration-300" style={{ width: `${Number(analysis?.atsScore || 0)}%` }} />
+          <div className="min-w-52">
+            <div className="text-sm font-medium text-gray-600 mb-2">ATS Score</div>
+            <div className="relative">
+              <div className="h-3 w-full bg-gray-200 rounded-full overflow-hidden shadow-inner">
+                <div className="h-full rounded-full bg-gradient-to-r from-indigo-500 via-purple-500 to-cyan-500 transition-all duration-500 shadow-lg" style={{ width: `${Number(analysis?.atsScore || 0)}%` }} />
+              </div>
+              <div className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-white shadow-lg flex items-center justify-center">
+                <span className="text-xs font-bold text-gray-900">{analysis?.atsScore ?? "--"}</span>
+              </div>
             </div>
-            <div className="text-sm font-semibold text-gray-700 mt-1">{analysis?.atsScore ?? "--"} / 100</div>
+            <div className="mt-2 text-center">
+              <span className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold ${
+                (analysis?.atsScore >= 80) ? 'bg-green-100 text-green-800' :
+                (analysis?.atsScore >= 60) ? 'bg-yellow-100 text-yellow-800' :
+                'bg-red-100 text-red-800'
+              }`}>
+                {analysis?.atsScore >= 80 ? 'Excellent' :
+                 analysis?.atsScore >= 60 ? 'Good' :
+                 'Needs Improvement'}
+              </span>
+            </div>
           </div>
         </div>
 
         <div className="grid xl:grid-cols-[minmax(0,1.02fr)_minmax(0,1fr)] gap-6">
-          <div className="rounded-xl border border-gray-200 bg-white shadow-md overflow-hidden h-[calc(100vh-11.5rem)]">
-          <ResumeForm
-            resume={resume}
-            setResume={setResume}
-            activeTab={activeTab}
-            setActiveTab={setActiveTab}
-          />
-        </div>
-          <div className="rounded-xl border border-gray-200 bg-white shadow-md p-4 sm:p-5 flex flex-col gap-4">
-            <div className="rounded-xl border border-gray-200 bg-gray-100 p-3.5 flex flex-wrap items-center gap-2">
-              <button onClick={() => save(resume)} className="rounded-xl bg-blue-600 text-white px-4 py-2.5 text-sm font-medium hover:bg-blue-700">Save Resume</button>
-              <button onClick={download} className="rounded-xl bg-indigo-600 text-white px-4 py-2.5 text-sm font-medium hover:bg-indigo-700">Download PDF</button>
-              <button onClick={onAISuggestion} className="rounded-xl bg-blue-600 text-white px-4 py-2.5 text-sm font-medium hover:bg-blue-700">AI Suggestion</button>
-              <button onClick={onCheckATS} className="rounded-xl bg-indigo-600 text-white px-4 py-2.5 text-sm font-medium hover:bg-indigo-700">Check ATS Score</button>
+          <div className="rounded-2xl border border-gray-200 bg-white shadow-xl overflow-hidden h-[calc(100vh-12rem)]">
+            <ResumeForm
+              resume={resume}
+              setResume={setResume}
+              activeTab={activeTab}
+              setActiveTab={setActiveTab}
+            />
+          </div>
+          <div className="rounded-2xl border border-gray-200 bg-white shadow-xl p-6 flex flex-col gap-4">
+            <div className="rounded-xl bg-gradient-to-r from-indigo-50 to-purple-50 p-4 flex flex-wrap items-center gap-3 shadow-md">
+              <button onClick={() => save(resume)} className="flex-1 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-6 py-3 text-sm font-semibold hover:from-indigo-700 hover:to-purple-700 transition-all duration-300 transform hover:scale-[1.03] shadow-lg">
+                <Save className="h-4 w-4 mr-2" />
+                Save Resume
+              </button>
             </div>
-            <div className="rounded-xl border border-gray-200 bg-gray-50 p-4 overflow-auto max-h-[calc(100vh-19rem)]">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button onClick={download} className="rounded-xl bg-gradient-to-r from-cyan-500 to-blue-500 text-white px-4 py-3 text-sm font-medium hover:from-cyan-600 hover:to-blue-600 transition-all duration-300 transform hover:scale-[1.03] shadow-lg">
+                <Download className="h-4 w-4 mr-2" />
+                Download PDF
+              </button>
+              <button onClick={onAISuggestion} className="rounded-xl bg-gradient-to-r from-purple-500 to-pink-500 text-white px-4 py-3 text-sm font-medium hover:from-purple-600 hover:to-pink-600 transition-all duration-300 transform hover:scale-[1.03] shadow-lg">
+                <Sparkles className="h-4 w-4 mr-2" />
+                AI Suggestion
+              </button>
+            </div>
+            <div className="rounded-2xl border border-gray-200 bg-white p-6 overflow-auto max-h-[calc(100vh-20rem)]">
               <ResumePreview resume={resume} />
             </div>
           </div>
@@ -531,7 +706,7 @@ function Builder() {
           <div className="w-full max-w-md rounded-2xl border border-gray-200 bg-white p-6 text-center shadow-2xl">
             <div className="text-red-600 text-lg font-semibold">Please fill all required fields before proceeding</div>
             <p className="text-sm text-gray-600 mt-2">Required: Name, Email, Summary, Education, Experience, Skills, Projects.</p>
-            <button onClick={() => setShowRequiredModal(false)} className="mt-4 rounded-xl bg-blue-600 text-white px-4 py-2.5 hover:bg-blue-700">OK</button>
+            <button onClick={() => setShowRequiredModal(false)} className="mt-4 rounded-xl bg-gradient-to-r from-red-600 to-red-700 text-white px-4 py-2.5 hover:from-red-700 hover:to-red-800 transition-all duration-200 transform hover:scale-[1.02]">OK</button>
           </div>
         </div>
       ) : null}
@@ -540,10 +715,10 @@ function Builder() {
         <div className="fixed inset-0 bg-slate-950/40 backdrop-blur-sm flex items-center justify-center z-50 p-4">
           <div className="w-full max-w-md rounded-2xl border border-gray-200 bg-white p-6 shadow-2xl">
             <h3 className="text-lg font-semibold text-gray-900">What role are you applying for?</h3>
-            <input className="mt-3 w-full border border-gray-300 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" value={roleInput} onChange={(e) => setRoleInput(e.target.value)} placeholder="e.g. Software Engineer" />
+            <input className="mt-3 w-full border border-gray-300 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all duration-200" value={roleInput} onChange={(e) => setRoleInput(e.target.value)} placeholder="e.g. Software Engineer" />
             <div className="mt-4 flex justify-end gap-2">
-              <button onClick={() => setShowRoleModal(false)} className="rounded-xl border border-gray-200 bg-gray-100 px-3 py-2.5 text-gray-800 hover:bg-gray-200">Cancel</button>
-              <button onClick={onRoleSubmit} className="rounded-xl bg-blue-600 text-white px-3 py-2.5 hover:bg-blue-700">Continue</button>
+              <button onClick={() => setShowRoleModal(false)} className="rounded-xl border border-gray-200 bg-gray-100 px-3 py-2.5 text-gray-800 hover:bg-gray-200 transition-all duration-200">Cancel</button>
+              <button onClick={onRoleSubmit} className="rounded-xl bg-gradient-to-r from-indigo-600 to-indigo-700 text-white px-3 py-2.5 hover:from-indigo-700 hover:to-indigo-800 transition-all duration-200 transform hover:scale-[1.02]">Continue</button>
             </div>
           </div>
         </div>
@@ -560,7 +735,7 @@ function Builder() {
               </div>
               <div>
                 <div className="text-sm font-medium text-gray-700 mb-1">New Summary</div>
-                <div className="rounded-xl border border-blue-200 bg-blue-50 p-3 text-sm text-gray-800 whitespace-pre-wrap">{analysis.improvedSummary || previousSummary || "-"}</div>
+                <div className="rounded-xl border border-cyan-200 bg-cyan-50 p-3 text-sm text-gray-800 whitespace-pre-wrap">{analysis.improvedSummary || previousSummary || "-"}</div>
               </div>
             </div>
             <div className="mt-4">
@@ -570,9 +745,9 @@ function Builder() {
               </ul>
             </div>
             <div className="mt-5 flex flex-wrap justify-end gap-2">
-              <button onClick={onApplyChanges} className="rounded-xl bg-blue-600 text-white px-3 py-2.5 hover:bg-blue-700">Apply Changes</button>
-              <button onClick={onGenerateMore} className="rounded-xl bg-blue-600 text-white px-3 py-2.5 hover:bg-blue-700">Generate More Suggestions</button>
-              <button onClick={() => setShowComparisonModal(false)} className="rounded-xl border border-gray-200 bg-gray-100 px-3 py-2.5 text-gray-800 hover:bg-gray-200">Cancel</button>
+              <button onClick={onApplyChanges} className="rounded-xl bg-gradient-to-r from-green-600 to-green-700 text-white px-3 py-2.5 hover:from-green-700 hover:to-green-800 transition-all duration-200 transform hover:scale-[1.02]">Apply Changes</button>
+              <button onClick={onGenerateMore} className="rounded-xl bg-gradient-to-r from-indigo-600 to-indigo-700 text-white px-3 py-2.5 hover:from-indigo-700 hover:to-indigo-800 transition-all duration-200 transform hover:scale-[1.02]">Generate More Suggestions</button>
+              <button onClick={() => setShowComparisonModal(false)} className="rounded-xl border border-gray-200 bg-gray-100 px-3 py-2.5 text-gray-800 hover:bg-gray-200 transition-all duration-200">Cancel</button>
             </div>
           </div>
         </div>
@@ -582,5 +757,13 @@ function Builder() {
 }
 
 export default function App() {
-  return <Routes><Route path="/" element={<Navigate to="/dashboard" replace />} /><Route path="/login" element={<AuthPage type="login" />} /><Route path="/signup" element={<AuthPage type="signup" />} /><Route path="/dashboard" element={<Protected><Dashboard /></Protected>} /><Route path="/resume/:id" element={<Protected><Builder /></Protected>} /></Routes>;
+  return (
+    <Routes>
+      <Route path="/" element={<Navigate to="/dashboard" replace />} />
+      <Route path="/login" element={<AuthPage type="login" />} />
+      <Route path="/signup" element={<AuthPage type="signup" />} />
+      <Route path="/dashboard" element={<Protected><Dashboard /></Protected>} />
+      <Route path="/resume/:id" element={<Protected><Builder /></Protected>} />
+    </Routes>
+  );
 }

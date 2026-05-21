@@ -4,13 +4,13 @@ import { Globe, Link2, Mail, MapPin, Phone } from "lucide-react";
 const ContactItem = ({ icon: IconComponent, text, href }) => {
   if (!text) return null;
   const content = (
-    <span className="inline-flex items-center gap-2 text-sm text-gray-600">
-      <IconComponent className="h-4 w-4 text-gray-400" />
+    <span className="inline-flex items-center gap-2 text-sm text-gray-700">
+      <IconComponent className="h-4 w-4 text-indigo-600" />
       <span className="break-all">{text}</span>
     </span>
   );
   return href ? (
-    <a className="hover:text-blue-600 transition-colors" href={href} target="_blank" rel="noreferrer">
+    <a className="hover:text-indigo-700 transition-colors duration-300" href={href} target="_blank" rel="noreferrer">
       {content}
     </a>
   ) : (
@@ -21,9 +21,9 @@ const ContactItem = ({ icon: IconComponent, text, href }) => {
 const Section = ({ title, children }) => {
   if (!children) return null;
   return (
-    <section className="mt-6">
-      <h2 className="text-sm font-semibold text-gray-800 border-b border-gray-300 pb-1.5">{title}</h2>
-      <div className="mt-3">{children}</div>
+    <section className="mt-8">
+      <h2 className="text-base font-bold text-gray-900 uppercase tracking-wider border-b-2 border-indigo-200 pb-2">{title}</h2>
+      <div className="mt-4 space-y-4">{children}</div>
     </section>
   );
 };
@@ -31,19 +31,21 @@ const Section = ({ title, children }) => {
 const Item = ({ item }) => {
   if (!item?.title && !item?.description && !(item?.bullets || []).length) return null;
   return (
-    <div className="mb-5">
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <div className="text-gray-900 font-semibold">
-          {item.title}
-          {item.subtitle ? <span className="font-normal text-gray-600"> — {item.subtitle}</span> : null}
+    <div className="mb-6">
+      <div className="flex flex-wrap items-baseline justify-between gap-3">
+        <div className="flex-1">
+          <div className="text-lg font-semibold text-gray-900">
+            {item.title}
+            {item.subtitle ? <span className="font-normal text-gray-600"> — {item.subtitle}</span> : null}
+          </div>
+          {item.year ? <div className="text-sm text-gray-600 bg-indigo-100 px-3 py-1 rounded-full ml-3">{item.year}</div> : null}
         </div>
-        {item.year ? <div className="text-xs text-gray-500">{item.year}</div> : null}
       </div>
-      {item.description ? <p className="mt-1 text-gray-700 leading-relaxed">{item.description}</p> : null}
+      {item.description ? <p className="mt-2 text-gray-700 leading-relaxed">{item.description}</p> : null}
       {(item.bullets || []).length ? (
-        <ul className="mt-2 list-disc pl-5 text-gray-700 space-y-1">
+        <ul className="mt-3 list-disc pl-6 text-gray-700 space-y-2">
           {item.bullets.map((b, i) => (
-            <li key={i}>{b}</li>
+            <li key={i} className="text-sm">{b}</li>
           ))}
         </ul>
       ) : null}
@@ -65,7 +67,7 @@ export function ResumePreview({ resume }) {
   ];
 
   return (
-    <div id="resume-preview" className="resume-preview max-w-4xl mx-auto bg-white p-8 sm:p-10 border border-gray-200 shadow-md print:shadow-none print:p-0 print:border-0">
+    <div id="resume-preview" className="resume-preview max-w-4xl mx-auto bg-gradient-to-br from-white to-gray-50 p-8 sm:p-10 border border-gray-200 shadow-xl rounded-2xl print:shadow-none print:p-0 print:border-0">
       <header className="border-b border-gray-300 pb-5 mb-6">
         <h1 className="text-3xl font-semibold tracking-tight text-gray-900">{p.fullName || "Your Name"}</h1>
         <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
